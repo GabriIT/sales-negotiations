@@ -2,6 +2,7 @@
 .env
 .env.*
 !.env.example
+!deploy/.env.prod.example
 
 # Go
 backend/bin/
@@ -35,4 +36,3 @@ Thumbs.db
 # Local generated files
 tmp/
 coverage/
-

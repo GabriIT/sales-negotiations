@@ -17,9 +17,7 @@ export function ScenarioPage() {
     mutationFn: () => gameApi.createSession(id),
     onSuccess: (data) => {
       setSession(data.session.id, data.scenario.id);
-      const nextPath = `/sessions/${data.session.id}/prepare`;
-      navigate(nextPath);
-      window.location.assign(nextPath);
+      navigate(`/sessions/${data.session.id}/prepare`);
     },
   });
 

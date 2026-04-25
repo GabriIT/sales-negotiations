@@ -1,0 +1,71 @@
+name: price-negotiation
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: price-negotiation-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-price_negotiation}
+      POSTGRES_USER: ${POSTGRES_USER:-negotiation}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
+    volumes:
+      - price_negotiation_postgres_data:/var/lib/postgresql/data
+    networks:
+      - price_negotiation_internal
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-negotiation} -d ${POSTGRES_DB:-price_negotiation}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ..
+      dockerfile: backend/Dockerfile
+    image: price-negotiation/backend:latest
+    container_name: price-negotiation-backend
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+      API_ADDR: ${API_ADDR:-:8080}
+      CORS_ALLOWED_ORIGIN: ${CORS_ALLOWED_ORIGIN:-http://154.12.245.254}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen3.5:9b}
+    ports:
+      - "127.0.0.1:${BACKEND_HOST_PORT:-18080}:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - price_negotiation_internal
+
+  frontend:
+    build:
+      context: ..
+      dockerfile: frontend/Dockerfile
+      args:
+        VITE_BASE_PATH: ${VITE_BASE_PATH:-/price-negotiation/}
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-/price-negotiation/api}
+    image: price-negotiation/frontend:latest
+    container_name: price-negotiation-frontend
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${FRONTEND_HOST_PORT:-18081}:80"
+    depends_on:
+      - backend
+    networks:
+      - price_negotiation_internal
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1/health >/dev/null 2>&1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+networks:
+  price_negotiation_internal:
+    name: price_negotiation_internal
+
+volumes:
+  price_negotiation_postgres_data:
+    name: price_negotiation_postgres_data

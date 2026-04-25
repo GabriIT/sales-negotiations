@@ -6,11 +6,18 @@ import App from './App';
 import './styles/index.css';
 
 const queryClient = new QueryClient();
+const routerBaseName = normalizeBaseName(import.meta.env.VITE_BASE_PATH ?? import.meta.env.BASE_URL);
+
+function normalizeBaseName(value: string | undefined): string {
+  if (!value || value === '/') return '/';
+  const withLeadingSlash = value.startsWith('/') ? value : `/${value}`;
+  return withLeadingSlash.endsWith('/') ? withLeadingSlash.slice(0, -1) : withLeadingSlash;
+}
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <QueryClientProvider client={queryClient}>
-      <BrowserRouter>
+      <BrowserRouter basename={routerBaseName}>
         <App />
       </BrowserRouter>
     </QueryClientProvider>

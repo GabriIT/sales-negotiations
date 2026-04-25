@@ -89,6 +89,10 @@ Frontend lint:
 cd frontend && npm run lint
 ```
 
+## VPS Deployment
+
+Production deployment for `http://154.12.245.254/price-negotiation` is documented in `deploy/README.md`. It uses isolated Docker Compose services and a host Nginx subpath reverse proxy.
+
 ## Game Mechanics
 
 Each scenario starts with a briefing, followed by a preparation phase and deterministic negotiation rounds. Choices affect a rule-based scorecard across 10 dimensions totaling 100 points:

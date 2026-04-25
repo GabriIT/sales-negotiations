@@ -1,0 +1,15 @@
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+frontend/node_modules
+frontend/dist
+frontend/.vite
+frontend/coverage
+backend/tmp
+backend/bin
+coverage
+tmp
+*.log
+Agent.md.odt
