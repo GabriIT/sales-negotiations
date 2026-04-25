@@ -1,0 +1,310 @@
+{
+  "en": {
+    "app": {
+      "title": "Price Negotiation Training",
+      "subtitle": "EMS commercial discipline simulator"
+    },
+    "language": {
+      "label": "Language",
+      "english": "EN",
+      "chinese": "中文"
+    },
+    "nav": {
+      "dashboard": "Dashboard",
+      "levels": "Levels",
+      "mockData": "Mock Data"
+    },
+    "common": {
+      "level": "Level",
+      "grade": "Grade",
+      "loadingScenario": "Loading scenario...",
+      "loadingScenarios": "Loading scenarios...",
+      "loadingPreparation": "Loading preparation...",
+      "loadingNegotiation": "Loading negotiation...",
+      "loadingScorecard": "Loading scorecard...",
+      "none": "none",
+      "tons": "tons",
+      "observed": "observed",
+      "volumeShort": "vol"
+    },
+    "home": {
+      "eyebrow": "Business-game simulator",
+      "headline": "Practice announced price increases under customer pressure.",
+      "intro": "Train value-first communication, target/minimum discipline, structured concessions, and KAM ownership in deterministic EMS-style negotiation scenarios.",
+      "startTraining": "Start Training",
+      "summaryTitle": "Local Training Summary",
+      "completed": "Completed",
+      "averageScore": "Average score",
+      "principleValueTitle": "Value before price",
+      "principleValueText": "Open with application impact and delivered value.",
+      "principleConcessionTitle": "Concessions only against value",
+      "principleConcessionText": "No unilateral discounts or relationship giveaways.",
+      "principleKamTitle": "KAM owns the decision",
+      "principleKamText": "Escalation aligns internally; it does not improve customer conditions.",
+      "improvementOutcomes": "Improvement Outcomes",
+      "noOutcomes": "Complete a session to generate consolidated coaching outcomes from your scorecards."
+    },
+    "levels": {
+      "eyebrow": "Scenario levels",
+      "title": "Level Map"
+    },
+    "scenario": {
+      "briefing": "Scenario briefing",
+      "material": "Material",
+      "announcedTarget": "Announced / target",
+      "minimum": "Minimum",
+      "walkAway": "Walk-away",
+      "customer": "Customer",
+      "annualVolume": "Annual volume",
+      "alternativeReadiness": "Alternative readiness",
+      "competitorExecution": "Competitor execution",
+      "creatingSession": "Creating Session...",
+      "startPreparation": "Start Preparation",
+      "createError": "Could not create the training session.",
+      "valueProofPoints": "Value proof points",
+      "likelyTraps": "Likely traps",
+      "recommendedStrategy": "Recommended strategy",
+      "pfam": "PFAM",
+      "target": "Target",
+      "risk": "Risk",
+      "startScenario": "Start Scenario"
+    },
+    "preparation": {
+      "phase": "Preparation phase",
+      "internalPressure": "Internal pressure",
+      "position": "Position",
+      "targetIncrease": "Target increase",
+      "minimumIncrease": "Minimum increase",
+      "walkAway": "Walk-away",
+      "valueDrivers": "Value drivers",
+      "competitorChecked": "Competitor signal checked before negotiation",
+      "concessionLogic": "Concession logic",
+      "meetingObjective": "Meeting objective",
+      "enterNegotiation": "Enter Negotiation",
+      "defaultConcession": "Only against measurable volume commitment, contract term, or reduced complexity",
+      "defaultObjective": "Close target increase with documented next step, owner, and implementation date"
+    },
+    "negotiation": {
+      "room": "Negotiation Room",
+      "yourDecision": "Your decision",
+      "nextCustomerPressure": "Next customer pressure",
+      "purchaser": "Purchaser",
+      "decision": "Decision",
+      "freeText": "Free-text response",
+      "freeTextPlaceholder": "Write a short response using value, verification, and counter-value discipline.",
+      "sendResponse": "Send Response",
+      "scenario": "Scenario",
+      "round": "Round",
+      "target": "Target",
+      "min": "Min",
+      "readyToClose": "Negotiation ready to close",
+      "closeSession": "Close Session"
+    },
+    "result": {
+      "finalScore": "Final score",
+      "achievedIncrease": "Achieved increase",
+      "deltaVsTarget": "Delta vs target",
+      "valuePreserved": "Value preserved",
+      "marginImpact": "Margin impact",
+      "improvementBullets": "10 improvement bullets",
+      "suggestedAnswer": "Suggested better answer",
+      "tryAgain": "Try Again",
+      "nextLevel": "Next Level"
+    },
+    "admin": {
+      "eyebrow": "Admin mock data",
+      "title": "Seed Scenarios"
+    },
+    "dynamic": {
+      "dimensionLabels": {
+        "preparation": "Preparation discipline",
+        "target_walkaway": "Target/minimum/walk-away clarity",
+        "value_first": "Value-first communication",
+        "price_integrity": "Price integrity",
+        "structured_concession": "Structured concession logic",
+        "competitor_verification": "Competitor-claim verification",
+        "customer_prioritization": "Customer prioritization",
+        "kam_ownership": "KAM ownership and escalation discipline",
+        "project_governance": "Project/resource governance",
+        "close_documentation": "Close quality and documentation"
+      },
+      "scoreSummaries": {
+        "Excellent execution: you protected price integrity while keeping the negotiation commercially controlled.": "Excellent execution: you protected price integrity while keeping the negotiation commercially controlled.",
+        "Solid execution with some gaps. Tighten preparation, verification, or concession discipline before the next customer pressure point.": "Solid execution with some gaps. Tighten preparation, verification, or concession discipline before the next customer pressure point.",
+        "Mixed performance. You preserved some value but allowed pressure to weaken discipline in important moments.": "Mixed performance. You preserved some value but allowed pressure to weaken discipline in important moments.",
+        "High-risk behavior. The customer gained control and the price increase logic was not protected.": "High-risk behavior. The customer gained control and the price increase logic was not protected."
+      },
+      "improvements": {
+        "Define your target, minimum, and walk-away before the meeting; weak preparation quickly transfers control to the purchaser.": "Define your target, minimum, and walk-away before the meeting; weak preparation quickly transfers control to the purchaser.",
+        "Enter the negotiation with a written minimum position and a clear condition for walking away from unprofitable volume.": "Enter the negotiation with a written minimum position and a clear condition for walking away from unprofitable volume.",
+        "Move the discussion from price to application value before considering any exception.": "Move the discussion from price to application value before considering any exception.",
+        "Protect price integrity first; do not concede because of pressure, urgency, relationship language, or fear of short-term volume loss.": "Protect price integrity first; do not concede because of pressure, urgency, relationship language, or fear of short-term volume loss.",
+        "Link every concession to measurable counter-value such as volume commitment, longer contract, payment terms, or reduced complexity.": "Link every concession to measurable counter-value such as volume commitment, longer contract, payment terms, or reduced complexity.",
+        "Validate competitor claims against announcement level, actual execution, technical approval, and intelligence reliability before reacting.": "Validate competitor claims against announcement level, actual execution, technical approval, and intelligence reliability before reacting.",
+        "Prioritize high-value applications and strategic customers by commercial logic, not by customer noise or historical relationship.": "Prioritize high-value applications and strategic customers by commercial logic, not by customer noise or historical relationship.",
+        "Keep KAM authority visible; internal alignment is acceptable, but the customer must not learn that escalation improves conditions.": "Keep KAM authority visible; internal alignment is acceptable, but the customer must not learn that escalation improves conditions.",
+        "Separate running-business price correction from project governance and allocate technical resources only where business logic is clear.": "Separate running-business price correction from project governance and allocate technical resources only where business logic is clear.",
+        "Close with a precise next step, owner, date, and documentation of any deviation from the announced increase.": "Close with a precise next step, owner, date, and documentation of any deviation from the announced increase."
+      },
+      "betterAnswers": {
+        "We should not mix the running-business price correction with the new project. The current business price must reflect value already delivered; for the project, I propose a milestone review linked to technical value and expected annual volume.": "We should not mix the running-business price correction with the new project. The current business price must reflect value already delivered; for the project, I propose a milestone review linked to technical value and expected annual volume.",
+        "I own the commercial proposal and will align internally without changing the customer interface. Escalation is not a path to different conditions; let us decide based on value, approval risk, and measurable commitments.": "I own the commercial proposal and will align internally without changing the customer interface. Escalation is not a path to different conditions; let us decide based on value, approval risk, and measurable commitments.",
+        "Before discussing exceptions, I want to align on application value and verify the competitor claim. Our announced increase reflects delivered value, supply reliability, and technical risk reduction; any deviation must be linked to measurable counter-value.": "Before discussing exceptions, I want to align on application value and verify the competitor claim. Our announced increase reflects delivered value, supply reliability, and technical risk reduction; any deviation must be linked to measurable counter-value."
+      }
+    }
+  },
+  "zh-CN": {
+    "app": {
+      "title": "价格谈判训练",
+      "subtitle": "EMS 商务纪律模拟器"
+    },
+    "language": {
+      "label": "语言",
+      "english": "EN",
+      "chinese": "中文"
+    },
+    "nav": {
+      "dashboard": "仪表盘",
+      "levels": "关卡",
+      "mockData": "模拟数据"
+    },
+    "common": {
+      "level": "关卡",
+      "grade": "等级",
+      "loadingScenario": "正在加载场景...",
+      "loadingScenarios": "正在加载场景列表...",
+      "loadingPreparation": "正在加载准备阶段...",
+      "loadingNegotiation": "正在加载谈判...",
+      "loadingScorecard": "正在加载评分卡...",
+      "none": "无",
+      "tons": "吨",
+      "observed": "已观察到",
+      "volumeShort": "销量"
+    },
+    "home": {
+      "eyebrow": "商务训练游戏",
+      "headline": "在客户压力下练习执行已宣布的涨价。",
+      "intro": "通过确定性的 EMS 风格谈判场景，训练价值优先沟通、目标/最低价纪律、结构化让步和 KAM 主导权。",
+      "startTraining": "开始训练",
+      "summaryTitle": "本地训练汇总",
+      "completed": "已完成",
+      "averageScore": "平均分",
+      "principleValueTitle": "价值先于价格",
+      "principleValueText": "先说明应用影响和已经交付的价值。",
+      "principleConcessionTitle": "让步必须换取价值",
+      "principleConcessionText": "不做单方面折扣，也不做关系型让利。",
+      "principleKamTitle": "KAM 负责商业决策",
+      "principleKamText": "升级用于内部对齐，不能让客户认为升级会得到更好条件。",
+      "improvementOutcomes": "改进结果",
+      "noOutcomes": "完成一个训练会话后，将根据评分卡生成汇总教练建议。"
+    },
+    "levels": {
+      "eyebrow": "训练场景关卡",
+      "title": "关卡地图"
+    },
+    "scenario": {
+      "briefing": "场景简报",
+      "material": "材料",
+      "announcedTarget": "已宣布 / 目标",
+      "minimum": "最低可接受",
+      "walkAway": "退出条件",
+      "customer": "客户",
+      "annualVolume": "年销量",
+      "alternativeReadiness": "替代材料准备度",
+      "competitorExecution": "竞争对手实际执行",
+      "creatingSession": "正在创建会话...",
+      "startPreparation": "开始准备",
+      "createError": "无法创建训练会话。",
+      "valueProofPoints": "价值证明点",
+      "likelyTraps": "可能的陷阱",
+      "recommendedStrategy": "建议策略",
+      "pfam": "PFAM",
+      "target": "目标",
+      "risk": "风险",
+      "startScenario": "开始场景"
+    },
+    "preparation": {
+      "phase": "准备阶段",
+      "internalPressure": "内部压力",
+      "position": "谈判立场",
+      "targetIncrease": "目标涨幅",
+      "minimumIncrease": "最低涨幅",
+      "walkAway": "退出条件",
+      "valueDrivers": "价值驱动因素",
+      "competitorChecked": "谈判前已检查竞争对手信号",
+      "concessionLogic": "让步逻辑",
+      "meetingObjective": "会议目标",
+      "enterNegotiation": "进入谈判",
+      "defaultConcession": "只在获得可衡量的销量承诺、合同期限或复杂度降低时让步",
+      "defaultObjective": "达成目标涨幅，并记录下一步、负责人和执行日期"
+    },
+    "negotiation": {
+      "room": "谈判室",
+      "yourDecision": "你的决策",
+      "nextCustomerPressure": "下一轮客户压力",
+      "purchaser": "采购方",
+      "decision": "决策",
+      "freeText": "自由文本回复",
+      "freeTextPlaceholder": "写一段简短回复，体现价值、验证和对等交换纪律。",
+      "sendResponse": "发送回复",
+      "scenario": "场景",
+      "round": "轮次",
+      "target": "目标",
+      "min": "最低",
+      "readyToClose": "谈判可以收尾",
+      "closeSession": "结束会话"
+    },
+    "result": {
+      "finalScore": "最终得分",
+      "achievedIncrease": "实际涨幅",
+      "deltaVsTarget": "与目标差异",
+      "valuePreserved": "保住的年化价值",
+      "marginImpact": "利润影响",
+      "improvementBullets": "10 条改进建议",
+      "suggestedAnswer": "更好的回答示例",
+      "tryAgain": "重新练习",
+      "nextLevel": "下一关"
+    },
+    "admin": {
+      "eyebrow": "模拟数据管理",
+      "title": "种子场景"
+    },
+    "dynamic": {
+      "dimensionLabels": {
+        "preparation": "准备纪律",
+        "target_walkaway": "目标/最低价/退出条件清晰度",
+        "value_first": "价值优先沟通",
+        "price_integrity": "价格完整性",
+        "structured_concession": "结构化让步逻辑",
+        "competitor_verification": "竞争对手说法验证",
+        "customer_prioritization": "客户优先级判断",
+        "kam_ownership": "KAM 主导权与升级纪律",
+        "project_governance": "项目/资源治理",
+        "close_documentation": "收尾质量与记录"
+      },
+      "scoreSummaries": {
+        "Excellent execution: you protected price integrity while keeping the negotiation commercially controlled.": "执行非常好：你保护了价格完整性，并保持了商务谈判控制权。",
+        "Solid execution with some gaps. Tighten preparation, verification, or concession discipline before the next customer pressure point.": "执行较稳，但仍有差距。下一次面对客户压力前，要加强准备、验证或让步纪律。",
+        "Mixed performance. You preserved some value but allowed pressure to weaken discipline in important moments.": "表现参差不齐。你保住了一部分价值，但在关键时刻让压力削弱了纪律。",
+        "High-risk behavior. The customer gained control and the price increase logic was not protected.": "高风险行为。客户取得了控制权，涨价逻辑没有被保护好。"
+      },
+      "improvements": {
+        "Define your target, minimum, and walk-away before the meeting; weak preparation quickly transfers control to the purchaser.": "会前明确目标、最低可接受点和退出条件；准备不足会很快把控制权交给采购方。",
+        "Enter the negotiation with a written minimum position and a clear condition for walking away from unprofitable volume.": "带着书面的最低立场进入谈判，并明确在什么条件下放弃无利润销量。",
+        "Move the discussion from price to application value before considering any exception.": "在考虑任何例外前，先把讨论从价格转向应用价值。",
+        "Protect price integrity first; do not concede because of pressure, urgency, relationship language, or fear of short-term volume loss.": "优先保护价格完整性；不要因为压力、紧迫感、关系话术或短期销量担忧而让步。",
+        "Link every concession to measurable counter-value such as volume commitment, longer contract, payment terms, or reduced complexity.": "每一次让步都必须换取可衡量的对等价值，例如销量承诺、更长期合同、付款条件或复杂度降低。",
+        "Validate competitor claims against announcement level, actual execution, technical approval, and intelligence reliability before reacting.": "在回应前，根据宣布涨幅、实际执行、技术批准状态和情报可靠性验证竞争对手说法。",
+        "Prioritize high-value applications and strategic customers by commercial logic, not by customer noise or historical relationship.": "按商务逻辑优先处理高价值应用和战略客户，而不是按客户噪音或历史关系判断。",
+        "Keep KAM authority visible; internal alignment is acceptable, but the customer must not learn that escalation improves conditions.": "保持 KAM 决策权可见；可以内部对齐，但不能让客户认为升级会改善条件。",
+        "Separate running-business price correction from project governance and allocate technical resources only where business logic is clear.": "将现有业务价格修正与项目治理分开，并且只在商业逻辑清晰时投入技术资源。",
+        "Close with a precise next step, owner, date, and documentation of any deviation from the announced increase.": "收尾时明确下一步、负责人、日期，并记录任何偏离已宣布涨价的情况。"
+      },
+      "betterAnswers": {
+        "We should not mix the running-business price correction with the new project. The current business price must reflect value already delivered; for the project, I propose a milestone review linked to technical value and expected annual volume.": "我们不应把现有业务的价格修正和新项目混在一起。当前业务价格必须反映已经交付的价值；对于新项目，我建议基于技术价值和预期年销量设置里程碑评审。",
+        "I own the commercial proposal and will align internally without changing the customer interface. Escalation is not a path to different conditions; let us decide based on value, approval risk, and measurable commitments.": "商业方案由我负责，我会在内部对齐，但不改变客户接口。升级不是获得不同条件的路径；我们应基于价值、批准风险和可衡量承诺来决策。",
+        "Before discussing exceptions, I want to align on application value and verify the competitor claim. Our announced increase reflects delivered value, supply reliability, and technical risk reduction; any deviation must be linked to measurable counter-value.": "在讨论例外之前，我想先对齐应用价值，并验证竞争对手说法。我们宣布的涨价反映了已交付的价值、供应可靠性和技术风险降低；任何偏离都必须对应可衡量的对等价值。"
+      }
+    }
+  }
+}

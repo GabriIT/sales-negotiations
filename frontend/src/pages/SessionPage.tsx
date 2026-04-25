@@ -4,8 +4,10 @@ import { CheckCircle } from 'lucide-react';
 import { gameApi } from '../api/game';
 import { DecisionOptions } from '../components/DecisionOptions';
 import { NegotiationChat } from '../components/NegotiationChat';
+import { useI18n } from '../i18n/useI18n';
 
 export function SessionPage() {
+  const { t } = useI18n();
   const { id = '' } = useParams();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
@@ -27,7 +29,7 @@ export function SessionPage() {
     onSuccess: () => navigate(`/sessions/${id}/result`),
   });
 
-  if (!data) return <div className="panel p-5">Loading negotiation...</div>;
+  if (!data) return <div className="panel p-5">{t('common.loadingNegotiation')}</div>;
   const canClose = data.session.state === 'ready_to_close' || data.session.state === 'closed';
 
   return (
@@ -35,19 +37,19 @@ export function SessionPage() {
       <NegotiationChat currentMessage={data.currentMessage} marketEvent={data.marketEvent} turns={data.turns} />
       <aside className="space-y-4">
         <div className="panel p-4">
-          <div className="label">Scenario</div>
+          <div className="label">{t('negotiation.scenario')}</div>
           <div className="mt-1 font-semibold text-ink">{data.scenario.title}</div>
           <div className="mt-3 grid grid-cols-3 gap-2 text-center text-sm">
-            <Mini label="Round" value={`${data.session.currentRound + 1}/${data.scenario.rounds.length}`} />
-            <Mini label="Target" value={`${data.scenario.targetIncreasePct}%`} />
-            <Mini label="Min" value={`${data.scenario.minimumIncreasePct}%`} />
+            <Mini label={t('negotiation.round')} value={`${data.session.currentRound + 1}/${data.scenario.rounds.length}`} />
+            <Mini label={t('negotiation.target')} value={`${data.scenario.targetIncreasePct}%`} />
+            <Mini label={t('negotiation.min')} value={`${data.scenario.minimumIncreasePct}%`} />
           </div>
         </div>
         {canClose ? (
           <div className="panel p-5">
             <div className="mb-3 flex items-center gap-2 font-semibold text-pine">
               <CheckCircle size={18} />
-              Negotiation ready to close
+              {t('negotiation.readyToClose')}
             </div>
             <button
               type="button"
@@ -55,7 +57,7 @@ export function SessionPage() {
               disabled={close.isPending}
               className="w-full rounded bg-pine px-4 py-2 text-sm font-semibold text-white disabled:opacity-60"
             >
-              Close Session
+              {t('negotiation.closeSession')}
             </button>
           </div>
         ) : (

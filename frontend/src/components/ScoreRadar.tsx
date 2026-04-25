@@ -6,11 +6,13 @@ import {
   ResponsiveContainer,
   Tooltip,
 } from 'recharts';
+import { useI18n } from '../i18n/useI18n';
 import type { DimensionScore } from '../types/api';
 
 export function ScoreRadar({ dimensions }: { dimensions: DimensionScore[] }) {
+  const { translateDynamic } = useI18n();
   const data = dimensions.map((dimension) => ({
-    subject: dimension.label.replace(' and ', ' / '),
+    subject: translateDynamic('dimensionLabels', dimension.key).replace(' and ', ' / '),
     score: dimension.score,
     max: dimension.maxScore,
   }));

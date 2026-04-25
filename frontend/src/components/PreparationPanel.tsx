@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Check, Send } from 'lucide-react';
+import { useI18n } from '../i18n/useI18n';
 import type { PreparationSubmission, Scenario } from '../types/api';
 
 type Props = {
@@ -9,16 +10,13 @@ type Props = {
 };
 
 export function PreparationPanel({ scenario, onSubmit, isPending }: Props) {
+  const { t } = useI18n();
   const [selectedValueDrivers, setSelectedValueDrivers] = useState<string[]>(
     scenario.details.valueProofPoints.slice(0, 2),
   );
   const [competitorIntelChecked, setCompetitorIntelChecked] = useState(true);
-  const [plannedConcession, setPlannedConcession] = useState(
-    'Only against measurable volume commitment, contract term, or reduced complexity',
-  );
-  const [meetingObjective, setMeetingObjective] = useState(
-    'Close target increase with documented next step, owner, and implementation date',
-  );
+  const [plannedConcession, setPlannedConcession] = useState(() => t('preparation.defaultConcession'));
+  const [meetingObjective, setMeetingObjective] = useState(() => t('preparation.defaultObjective'));
 
   const toggleDriver = (driver: string) => {
     setSelectedValueDrivers((current) =>
@@ -43,15 +41,15 @@ export function PreparationPanel({ scenario, onSubmit, isPending }: Props) {
       }}
     >
       <div>
-        <div className="label">Position</div>
+        <div className="label">{t('preparation.position')}</div>
         <div className="mt-3 grid gap-3 md:grid-cols-3">
-          <ReadOnlyField label="Target increase" value={`${scenario.targetIncreasePct}%`} />
-          <ReadOnlyField label="Minimum increase" value={`${scenario.minimumIncreasePct}%`} />
-          <ReadOnlyField label="Walk-away" value={scenario.walkAwayCondition} />
+          <ReadOnlyField label={t('preparation.targetIncrease')} value={`${scenario.targetIncreasePct}%`} />
+          <ReadOnlyField label={t('preparation.minimumIncrease')} value={`${scenario.minimumIncreasePct}%`} />
+          <ReadOnlyField label={t('preparation.walkAway')} value={scenario.walkAwayCondition} />
         </div>
       </div>
       <div>
-        <div className="label">Value drivers</div>
+        <div className="label">{t('preparation.valueDrivers')}</div>
         <div className="mt-3 grid gap-2 md:grid-cols-2">
           {scenario.details.valueProofPoints.map((driver) => (
             <label
@@ -77,10 +75,10 @@ export function PreparationPanel({ scenario, onSubmit, isPending }: Props) {
           onChange={(event) => setCompetitorIntelChecked(event.target.checked)}
         />
         <Check size={16} />
-        Competitor signal checked before negotiation
+        {t('preparation.competitorChecked')}
       </label>
       <label className="block">
-        <span className="label">Concession logic</span>
+        <span className="label">{t('preparation.concessionLogic')}</span>
         <textarea
           className="mt-2 min-h-24 w-full rounded border border-slate-300 p-3 text-sm"
           value={plannedConcession}
@@ -88,7 +86,7 @@ export function PreparationPanel({ scenario, onSubmit, isPending }: Props) {
         />
       </label>
       <label className="block">
-        <span className="label">Meeting objective</span>
+        <span className="label">{t('preparation.meetingObjective')}</span>
         <textarea
           className="mt-2 min-h-20 w-full rounded border border-slate-300 p-3 text-sm"
           value={meetingObjective}
@@ -101,7 +99,7 @@ export function PreparationPanel({ scenario, onSubmit, isPending }: Props) {
         className="inline-flex items-center gap-2 rounded bg-pine px-4 py-2 text-sm font-semibold text-white disabled:opacity-60"
       >
         <Send size={16} />
-        Enter Negotiation
+        {t('preparation.enterNegotiation')}
       </button>
     </form>
   );
