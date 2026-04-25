@@ -137,6 +137,20 @@ type TurnRequest struct {
 	FreeText     string `json:"freeText"`
 }
 
+type FreeTextAssessment struct {
+	ValueFramed              bool    `json:"value_framed"`
+	CompetitorClaimValidated bool    `json:"competitor_claim_validated"`
+	CounterValueRequired     bool    `json:"counter_value_required"`
+	EscalationTrapFailed     bool    `json:"escalation_trap_failed"`
+	UnilateralConcession     bool    `json:"unilateral_concession"`
+	PriceIncreaseProtected   bool    `json:"price_increase_protected"`
+	CustomerPrioritized      bool    `json:"customer_prioritized"`
+	ProjectSeparated         bool    `json:"project_separated"`
+	CloseDocumented          bool    `json:"close_documented"`
+	Confidence               float64 `json:"confidence"`
+	Rationale                string  `json:"rationale"`
+}
+
 type TurnResponse struct {
 	TurnID          string           `json:"turnId"`
 	CustomerMessage string           `json:"customerMessage"`

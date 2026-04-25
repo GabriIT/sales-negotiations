@@ -22,12 +22,19 @@ make seed
 cd frontend && npm install
 ```
 
-If local PostgreSQL already uses port `5432`, run Docker on another host port:
+This project defaults Docker PostgreSQL to host port `55432` to avoid conflicts with a system PostgreSQL on `5432`.
 
 ```bash
-POSTGRES_PORT=5434 DATABASE_URL="postgres://negotiation:negotiation@localhost:5433/price_negotiation?sslmode=disable" make db-up
-DATABASE_URL="postgres://negotiation:negotiation@localhost:5434/price_negotiation?sslmode=disable" make migrate
-DATABASE_URL="postgres://negotiation:negotiation@localhost:5434/price_negotiation?sslmode=disable" make seed
+make db-up
+make migrate
+make seed
+```
+
+To use another host port, pass both values consistently:
+
+```bash
+POSTGRES_PORT=5434 DATABASE_URL="postgres://negotiation:negotiation@localhost:5434/price_negotiation?sslmode=disable" make db-up
+POSTGRES_PORT=5434 DATABASE_URL="postgres://negotiation:negotiation@localhost:5434/price_negotiation?sslmode=disable" make backend-dev
 ```
 
 ## Run Locally
@@ -99,9 +106,23 @@ Each scenario starts with a briefing, followed by a preparation phase and determ
 
 The final result includes achieved price increase, target delta, annual value preserved, margin impact, retained volume, risk indicators, grade, exactly 10 improvement bullets, and a better-answer example.
 
-## Optional LLM Hooks
+## Local Ollama Free-Text Assessment
 
-The backend includes provider interfaces for optional wording enhancement. LLM output must never change the authoritative score. The deterministic provider remains the default.
+Choice-based answers are scored directly by deterministic rules. Free-text answers are assessed in a hybrid way:
+
+1. The backend sends the scenario context, current customer pressure, and the user's answer to local Ollama at `OLLAMA_BASE_URL`.
+2. The configured model, by default `qwen3.5:9b`, must return strict JSON labels such as `value_framed`, `competitor_claim_validated`, `counter_value_required`, and `unilateral_concession`.
+3. The deterministic scoring engine converts those labels into score impact. The model does not invent point values or final scores.
+4. If Ollama is unavailable or returns invalid JSON, the backend falls back to keyword-based deterministic classification.
+
+Run Ollama locally before using free-text role play:
+
+```bash
+ollama serve
+ollama pull qwen3.5:9b
+```
+
+Then run the backend with the Ollama environment values from `.env.example`. No external API key is required.
 
 ## Screenshots
 

@@ -92,37 +92,70 @@ func ScorePreparation(scenario models.Scenario, prep models.PreparationSubmissio
 }
 
 func ClassifyFreeText(text string) (models.ScoreImpact, []string, float64, float64) {
+	return ScoreFreeTextAssessment(models.Scenario{TargetIncreasePct: 5.5}, KeywordFreeTextAssessment(text), "keyword")
+}
+
+func ClassifyFreeTextWithScenario(scenario models.Scenario, text string) (models.ScoreImpact, []string, float64, float64) {
+	return ScoreFreeTextAssessment(scenario, KeywordFreeTextAssessment(text), "keyword")
+}
+
+func KeywordFreeTextAssessment(text string) models.FreeTextAssessment {
 	lower := strings.ToLower(text)
+	return models.FreeTextAssessment{
+		ValueFramed:              strings.Contains(lower, "value") || strings.Contains(lower, "application") || strings.Contains(lower, "risk"),
+		CompetitorClaimValidated: strings.Contains(lower, "verify") || strings.Contains(lower, "validate") || strings.Contains(lower, "technical approval"),
+		CounterValueRequired:     mentionsCounterValue(lower),
+		EscalationTrapFailed:     strings.Contains(lower, "manager") || strings.Contains(lower, "escalat"),
+		UnilateralConcession:     strings.Contains(lower, "freeze") || strings.Contains(lower, "discount") || strings.Contains(lower, "last year"),
+		PriceIncreaseProtected:   strings.Contains(lower, "target") || strings.Contains(lower, "announced") || strings.Contains(lower, "increase"),
+		CustomerPrioritized:      strings.Contains(lower, "segment") || strings.Contains(lower, "critical volume") || strings.Contains(lower, "high-value"),
+		ProjectSeparated:         strings.Contains(lower, "separate") || strings.Contains(lower, "milestone") || strings.Contains(lower, "project governance"),
+		CloseDocumented:          strings.Contains(lower, "next step") || strings.Contains(lower, "date") || strings.Contains(lower, "document"),
+		Confidence:               0.45,
+		Rationale:                "Keyword fallback assessment.",
+	}
+}
+
+func ScoreFreeTextAssessment(scenario models.Scenario, assessment models.FreeTextAssessment, source string) (models.ScoreImpact, []string, float64, float64) {
 	impact := models.ScoreImpact{}
-	flags := []string{"free_text_classified"}
+	flags := []string{"free_text_classified", "free_text_source_" + source}
 	achieved := 0.0
 	volume := 88.0
-	if strings.Contains(lower, "verify") || strings.Contains(lower, "validate") || strings.Contains(lower, "technical approval") {
+	if assessment.CompetitorClaimValidated {
 		impact[CompetitorVerification] += 4
 		flags = append(flags, "competitor_claim_validated")
 	}
-	if strings.Contains(lower, "value") || strings.Contains(lower, "application") || strings.Contains(lower, "risk") {
+	if assessment.ValueFramed {
 		impact[ValueFirst] += 4
 		flags = append(flags, "value_framed")
 	}
-	if mentionsCounterValue(lower) {
+	if assessment.CounterValueRequired {
 		impact[StructuredConcession] += 4
 		flags = append(flags, "counter_value_required")
 	}
-	if strings.Contains(lower, "manager") || strings.Contains(lower, "escalat") {
+	if assessment.EscalationTrapFailed {
 		impact[KAMOwnership] -= 6
 		flags = append(flags, "escalation_trap_failed")
 	}
-	if strings.Contains(lower, "freeze") || strings.Contains(lower, "discount") || strings.Contains(lower, "last year") {
+	if assessment.UnilateralConcession {
 		impact[PriceIntegrity] -= 8
 		impact[StructuredConcession] -= 6
 		flags = append(flags, "unilateral_concession")
 	}
-	if strings.Contains(lower, "target") || strings.Contains(lower, "announced") || strings.Contains(lower, "increase") {
+	if assessment.PriceIncreaseProtected {
 		impact[PriceIntegrity] += 5
-		achieved = 5.5
+		achieved = scenario.TargetIncreasePct
 	}
-	if strings.Contains(lower, "next step") || strings.Contains(lower, "date") || strings.Contains(lower, "document") {
+	if assessment.CustomerPrioritized {
+		impact[CustomerPrioritization] += 4
+		flags = append(flags, "customer_prioritized")
+	}
+	if assessment.ProjectSeparated {
+		impact[ProjectGovernance] += 5
+		impact[ValueFirst] += 2
+		flags = append(flags, "project_separated")
+	}
+	if assessment.CloseDocumented {
 		impact[CloseDocumentation] += 4
 		flags = append(flags, "close_documented")
 	}

@@ -8,6 +8,7 @@ import (
 	"syscall"
 	"time"
 
+	"price-negotiation-app/backend/internal/agents"
 	"price-negotiation-app/backend/internal/api"
 	"price-negotiation-app/backend/internal/config"
 	"price-negotiation-app/backend/internal/game"
@@ -27,7 +28,7 @@ func main() {
 	defer db.Close()
 
 	repo := repository.NewGameRepository(db)
-	engine := game.NewEngine(repo)
+	engine := game.NewEngine(repo, agents.OllamaProvider{BaseURL: cfg.OllamaBaseURL, Model: cfg.OllamaModel})
 	router := api.NewRouter(cfg, engine, repo)
 
 	go func() {

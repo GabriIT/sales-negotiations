@@ -1,10 +1,11 @@
-DATABASE_URL ?= postgres://negotiation:negotiation@localhost:5434/price_negotiation?sslmode=disable
+POSTGRES_PORT ?= 55432
+DATABASE_URL ?= postgres://negotiation:negotiation@localhost:$(POSTGRES_PORT)/price_negotiation?sslmode=disable
 PSQL := docker compose exec -T postgres psql -U negotiation -d price_negotiation
 
 .PHONY: db-up db-down migrate seed reset-db backend-dev frontend-dev backend-test frontend-build
 
 db-up:
-	docker compose up -d postgres
+	POSTGRES_PORT=$(POSTGRES_PORT) docker compose up -d postgres
 
 db-down:
 	docker compose down

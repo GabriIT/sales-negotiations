@@ -8,17 +8,23 @@ import (
 
 	"github.com/google/uuid"
 
+	"price-negotiation-app/backend/internal/agents"
 	"price-negotiation-app/backend/internal/models"
 	"price-negotiation-app/backend/internal/repository"
 	"price-negotiation-app/backend/internal/scoring"
 )
 
 type Engine struct {
-	repo *repository.GameRepository
+	repo               *repository.GameRepository
+	freeTextClassifier agents.FreeTextClassifier
 }
 
-func NewEngine(repo *repository.GameRepository) *Engine {
-	return &Engine{repo: repo}
+func NewEngine(repo *repository.GameRepository, classifiers ...agents.FreeTextClassifier) *Engine {
+	var classifier agents.FreeTextClassifier = agents.DeterministicProvider{}
+	if len(classifiers) > 0 && classifiers[0] != nil {
+		classifier = classifiers[0]
+	}
+	return &Engine{repo: repo, freeTextClassifier: classifier}
 }
 
 func (e *Engine) CreateSession(ctx context.Context, req models.CreateSessionRequest) (models.SessionStateResponse, error) {
@@ -71,7 +77,7 @@ func (e *Engine) SubmitTurn(ctx context.Context, sessionID string, req models.Tu
 	volume := session.VolumeRetainedPct
 	ends := false
 	if req.DecisionType == "free_text" || req.ChoiceID == "" {
-		impact, flags, achieved, volume = scoring.ClassifyFreeText(req.FreeText)
+		impact, flags, achieved, volume = e.classifyFreeText(ctx, scenario, roundIndex, req.FreeText)
 	} else {
 		choice, ok := findChoice(scenario, roundIndex, req.ChoiceID)
 		if !ok {
@@ -116,6 +122,20 @@ func (e *Engine) SubmitTurn(ctx context.Context, sessionID string, req models.Tu
 		return models.TurnResponse{}, err
 	}
 	return response, nil
+}
+
+func (e *Engine) classifyFreeText(ctx context.Context, scenario models.Scenario, roundIndex int, answer string) (models.ScoreImpact, []string, float64, float64) {
+	round := models.NegotiationRound{}
+	if roundIndex >= 0 && roundIndex < len(scenario.Rounds) {
+		round = scenario.Rounds[roundIndex]
+	}
+	assessment, err := e.freeTextClassifier.ClassifyFreeText(ctx, scenario, round, answer)
+	if err != nil {
+		impact, flags, achieved, volume := scoring.ClassifyFreeTextWithScenario(scenario, answer)
+		flags = append(flags, "free_text_llm_fallback")
+		return impact, flags, achieved, volume
+	}
+	return scoring.ScoreFreeTextAssessment(scenario, assessment, "ollama")
 }
 
 func (e *Engine) CloseSession(ctx context.Context, sessionID string) (models.Scorecard, error) {

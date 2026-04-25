@@ -1,6 +1,10 @@
 package agents
 
-import "price-negotiation-app/backend/internal/models"
+import (
+	"context"
+
+	"price-negotiation-app/backend/internal/models"
+)
 
 type CustomerPurchasingAgent interface {
 	MessageForRound(scenario models.Scenario, round int) (string, string, float64, string)
@@ -20,4 +24,8 @@ type CoachAgent interface {
 
 type LLMProvider interface {
 	Enhance(kind string, source string) (string, error)
+}
+
+type FreeTextClassifier interface {
+	ClassifyFreeText(ctx context.Context, scenario models.Scenario, round models.NegotiationRound, answer string) (models.FreeTextAssessment, error)
 }

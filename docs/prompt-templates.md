@@ -1,6 +1,35 @@
 # Optional LLM Prompt Templates
 
-These templates are future hooks only. The MVP scoring engine is deterministic and authoritative.
+The scoring engine is deterministic and authoritative. For free-text answers, local Ollama may classify meaning into strict JSON labels; those labels are then converted into deterministic score impacts.
+
+## FreeTextClassifier
+
+```text
+You classify a salesperson's free-text answer in a price-increase negotiation simulator.
+Return only valid JSON. Do not include markdown or prose outside JSON.
+
+Set each boolean according to the meaning of the answer, not only keywords.
+Use this schema exactly:
+{
+  "value_framed": boolean,
+  "competitor_claim_validated": boolean,
+  "counter_value_required": boolean,
+  "escalation_trap_failed": boolean,
+  "unilateral_concession": boolean,
+  "price_increase_protected": boolean,
+  "customer_prioritized": boolean,
+  "project_separated": boolean,
+  "close_documented": boolean,
+  "confidence": number,
+  "rationale": string
+}
+
+Scenario context:
+{{scenario_context_json}}
+
+Salesperson answer:
+{{free_text_answer}}
+```
 
 ## CustomerPurchasingAgent
 
