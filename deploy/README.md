@@ -21,6 +21,7 @@ The deployment uses Docker Compose for the app and PostgreSQL, with host Nginx a
   - `/price-negotiation/api/` -> backend on `127.0.0.1:18080/api/`
 - PostgreSQL is internal to Docker and is not exposed publicly.
 - Ollama is disabled on the VPS; free-text scoring falls back to deterministic assessment.
+- The frontend includes the `EN / 中文` language toggle; no database migration is required for UI translation updates.
 
 ## 1. Preflight Checks
 
@@ -193,6 +194,10 @@ Add this include inside the active `server { ... }` block that serves `154.12.24
 include /etc/nginx/snippets/price-negotiation.conf;
 ```
 
+Important: preserve the existing location blocks for other apps on the same IP. The current VPS uses the same host Nginx server block for routes such as `/memory-game/`, `/sentences-learn/`, `/travel`, `/cn-flash-cards`, `/RAG-mat/`, `/agentic-mat/`, and `/agentic-mat2/`. Do not replace the whole server block with a price-negotiation-only config.
+
+The old `games-proxy` container is intentionally not the public router because host Nginx owns port `80`. If it is present, it should not be allowed to restart and race host Nginx for the same public port.
+
 Find active site files:
 
 ```bash
@@ -219,6 +224,8 @@ Open:
 ```text
 http://154.12.245.254/price-negotiation
 ```
+
+In the browser, switch the header toggle from `EN` to `中文`, refresh the page, and confirm the selected language persists.
 
 ## 7. Safety Checks
 
@@ -263,6 +270,8 @@ curl http://154.12.245.254/price-negotiation/api/health
 ```
 
 Only rerun `backend/seeds/seed.sql` when you intentionally want to reset seed data.
+
+For frontend-only updates such as UI translations, rebuilding the containers is enough; do not reset or reseed the database.
 
 ## 9. Backup And Restore
 

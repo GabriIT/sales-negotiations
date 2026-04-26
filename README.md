@@ -54,6 +54,8 @@ make frontend-dev
 
 Open `http://localhost:5173`.
 
+The frontend includes an `EN / 中文` header toggle for English and Simplified Chinese UI text. The selected language is stored in browser local storage and works without backend configuration. See `docs/localization.md` for translation maintenance notes.
+
 ## Environment
 
 Copy `.env.example` if you want local shell configuration. Defaults are already usable for local development.
@@ -92,6 +94,8 @@ cd frontend && npm run lint
 ## VPS Deployment
 
 Production deployment for `http://154.12.245.254/price-negotiation` is documented in `deploy/README.md`. It uses isolated Docker Compose services and a host Nginx subpath reverse proxy.
+
+For this subpath deployment, keep `VITE_BASE_PATH=/price-negotiation/` and `VITE_API_BASE_URL=/price-negotiation/api` in `.env.prod`; the bilingual UI is compiled into the frontend image.
 
 ## Game Mechanics
 
@@ -145,6 +149,6 @@ Placeholder for local screenshots:
 - Custom scenario editor
 - Upload price-increase letters and generate scenarios
 - LLM role-play and voice practice
-- Multilingual support
+- Localized scenario seed data and multilingual role-play content
 - PDF training report export
 - Deployment profile for VPS/Dokku

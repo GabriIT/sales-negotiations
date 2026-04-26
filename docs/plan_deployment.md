@@ -17,6 +17,7 @@ Ollama/qwen stays local-only. On the VPS, free-text answers use the deterministi
   - Configure `BrowserRouter basename` from `VITE_BASE_PATH`.
   - Replace forced absolute navigation in `ScenarioPage` with router-safe navigation so `/price-negotiation/...` works.
   - Set production `VITE_API_BASE_URL=/price-negotiation/api`.
+  - Keep the bilingual frontend build assets included; the `EN / 中文` toggle is compiled into the Vite bundle and does not require a backend migration.
 - Update backend production config:
   - Bind backend inside Docker on `:8080`.
   - Use internal Docker DB URL: `postgres://negotiation:<password>@postgres:5432/price_negotiation?sslmode=disable`.
@@ -78,6 +79,7 @@ Ollama/qwen stays local-only. On the VPS, free-text answers use the deterministi
   - `curl -I http://127.0.0.1:18081/` returns frontend HTML.
   - `curl http://154.12.245.254/price-negotiation/api/health` returns OK.
   - Browser opens `http://154.12.245.254/price-negotiation`.
+  - Browser header shows the `EN / 中文` toggle, Chinese UI persists after refresh, and nested routes still work under `/price-negotiation`.
   - Complete one scenario end-to-end.
   - Confirm dashboard and result pages work after hard refresh on nested routes.
 - Safety checks:
@@ -104,3 +106,4 @@ Create `deploy/README.md` with:
 - Ollama is not installed on the VPS; free-text assessment falls back to deterministic scoring there.
 - Docker Compose is the production runtime to avoid host Go/Node/Postgres version conflicts.
 - Sources checked for installation guidance: Docker Engine Ubuntu docs, Docker Compose plugin docs, and Ubuntu’s Nginx install tutorial.
+- UI localization is source-bundled in the frontend. Scenario seed data remains English unless localized scenario records are added later.

@@ -12,6 +12,14 @@ The app is a deterministic negotiation simulator, not a generic quiz. A session 
 
 The main principle is strict: protect price integrity and value first, even if short-term volume is lost.
 
+## Language Support
+
+The user interface supports English and Simplified Chinese. The language toggle is in the header and stores the selection locally in the browser.
+
+The bilingual layer covers the app chrome, navigation, dashboard labels, preparation/negotiation/result controls, score dimension labels, fixed score summaries, fixed improvement bullets, and fixed better-answer examples.
+
+Seeded scenario titles, customer pressure messages, choices, and scenario-detail text currently remain in English because they are stored as backend mock scenario data.
+
 ## Levels
 
 - Level 1: Standard announced increase.
